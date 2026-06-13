@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giáo Án Bứt Phá – Ngày 1 & 2 | Toán 9 TS10</title>
+<style>
+  :root {
+    --primary: #1a2e5a;
+    --primary-light: #2d4a8a;
+    --accent: #e8491d;
+    --accent-soft: #fff0ec;
+    --gold: #d4a017;
+    --gold-soft: #fffbec;
+    --green: #1a6b3c;
+    --green-soft: #edf7f1;
+    --teal: #0f6e56;
+    --teal-soft: #e1f5ee;
+    --purple: #4a3aa8;
+    --purple-soft: #eeedfe;
+    --surface: #f8f9fc;
+    --surface2: #eef0f6;
+    --border: #dde1ea;
+    --text: #1a1d2e;
+    --text-muted: #5a6070;
+    --text-light: #8892a4;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 2px 12px rgba(26,46,90,0.08);
+    --shadow-md: 0 4px 24px rgba(26,46,90,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1b3e 0%, #1a2e5a 50%, #2d4a8a 100%);
+    padding: 3.5rem 2.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'%3E%3Cpath d='M0 30h60M30 0v60'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #aac4f8;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+  .hero h1 span { color: #ffd166; }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    position: relative;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffd166;
+    display: block;
+  }
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  .section { padding: 2.5rem 0; }
+
+  /* ── SECTION HEADER ── */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .sec-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .sec-title h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .sec-title p { font-size: 13px; color: var(--text-muted); }
+
+  /* ── DAY HEADER ── */
+  .day-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .day-header .day-num {
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .day-header .day-info h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .day-header .day-info p { color: rgba(255,255,255,0.65); font-size: 14px; }
+  .day-header .day-target {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: #ffd166;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .day-header .day-target span { display: block; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 400; }
+
+  /* ── TIME TABLE ── */
+  .session-block {
+    margin-bottom: 2rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+  .session-header {
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .session-header.morning { background: linear-gradient(90deg, #fff8e1 0%, #fff 100%); }
+  .session-header.afternoon { background: linear-gradient(90deg, #e8f4fd 0%, #fff 100%); }
+  .session-header.evening { background: linear-gradient(90deg, #e8f5e9 0%, #fff 100%); }
+  .session-emoji { font-size: 1.4rem; }
+  .session-header h3 { font-size: 1rem; font-weight: 700; color: var(--primary); }
+  .session-header p { font-size: 12px; color: var(--text-muted); }
+  .session-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .session-badge.morning-b { background: #fff0c2; color: #a07000; }
+  .session-badge.afternoon-b { background: #dbeafe; color: #1e40af; }
+  .session-badge.evening-b { background: #d1fae5; color: #065f46; }
+
+  table.schedule {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table.schedule th {
+    background: var(--surface2);
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  table.schedule td {
+    padding: 12px 16px;
+    vertical-align: top;
+    border-bottom: 1px solid #f0f2f7;
+    font-size: 14px;
+  }
+  table.schedule tr:last-child td { border-bottom: none; }
+  table.schedule tr:hover td { background: #fafbff; }
+  .time-tag {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--surface2);
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .topic-main { font-weight: 600; color: var(--text); }
+  .topic-detail { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+  .goal-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .gb-gold { background: var(--gold-soft); color: #a07000; border: 1px solid #f0d070; }
+  .gb-green { background: var(--green-soft); color: var(--green); border: 1px solid #a8d5b5; }
+  .gb-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #9fd4c0; }
+  .gb-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid #c0b8f0; }
+  .gb-red { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+
+  /* ── THEORY CARDS ── */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .theory-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .theory-card-header {
+    padding: 1rem 1.25rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .theory-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ti-blue { background: #dbeafe; }
+  .ti-amber { background: #fef3c7; }
+  .ti-green { background: var(--green-soft); }
+  .ti-purple { background: var(--purple-soft); }
+  .ti-red { background: #fee2e2; }
+  .ti-teal { background: var(--teal-soft); }
+  .theory-card-header h3 { font-size: 0.95rem; font-weight: 700; color: var(--primary); }
+  .theory-card-header p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .theory-card-body { padding: 1rem 1.25rem; }
+
+  .formula-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    font-size: 13.5px;
+  }
+  .formula-box .formula-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .formula-box p, .formula-box li { color: var(--text); line-height: 1.8; }
+  .formula-box li { margin-left: 1.2em; }
+
+  .math-inline {
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-style: italic;
+  }
+
+  /* ── EXAMPLE PROBLEM ── */
+  .example-block {
+    margin: 1rem 0;
+    border-radius: var(--radius);
+    border: 1px solid #e0e7ff;
+    overflow: hidden;
+  }
+  .example-header {
+    background: linear-gradient(90deg, #e0e7ff 0%, #f0f4ff 100%);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #3730a3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .example-body {
+    background: #f8faff;
+    padding: 0.75rem 1rem;
+    font-size: 13.5px;
+  }
+  .solution-step {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 22px; height: 22px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { flex: 1; line-height: 1.7; font-size: 13.5px; }
+
+  .result-box {
+    background: var(--green-soft);
+    border: 1px solid #a8d5b5;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .thinking-key {
+    background: var(--gold-soft);
+    border: 1px solid #f0d070;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #7a5a00;
+  }
+  .thinking-key strong { color: #a07000; }
+
+  /* ── TRAP BOX ── */
+  .trap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .trap-box {
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    font-size: 13px;
+  }
+  .trap-bad {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-left: 3px solid #ef4444;
+  }
+  .trap-bad .trap-title { color: #991b1b; font-weight: 700; font-size: 12px; margin-bottom: 6px; }
+  .trap-good {
+    background: var(--green-soft);
+    border: 1px solid #a8d5b5;
+    border-left: 3px solid var(--green);
+  }
+  .trap-good .trap-title { color: var(--green); font-weight: 700; font-size: 12px; margin-bottom: 6px; }
+  .trap-box li { margin-left: 1.2em; line-height: 1.9; }
+
+  /* ── RESOURCES ── */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .resource-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .resource-card:hover { box-shadow: var(--shadow-md); }
+  .res-icon {
+    width: 38px; height: 38px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .ri-doc { background: #dbeafe; }
+  .ri-video { background: #fee2e2; }
+  .ri-test { background: var(--teal-soft); }
+  .ri-book { background: var(--purple-soft); }
+  .resource-card h4 { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+  .resource-card p { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 5px; }
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--primary-light);
+    text-decoration: none;
+    background: var(--surface2);
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .resource-link:hover { background: var(--surface); }
+
+  /* ── TIPS ACCORDION ── */
+  .tip-section {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .tip-header {
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .tip-header h3 { font-size: 1rem; font-weight: 700; color: var(--primary); }
+  .tip-body { padding: 1.25rem 1.5rem; }
+  .tip-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f2f7;
+  }
+  .tip-row:last-child { border-bottom: none; }
+  .tip-num {
+    font-size: 11px; font-weight: 800;
+    color: var(--primary-light);
+    background: var(--surface2);
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .tip-content { font-size: 13.5px; line-height: 1.7; }
+  .tip-content strong { color: var(--accent); }
+
+  /* ── VIETE ADVANCED ── */
+  .formula-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 0.75rem 0;
+  }
+  .formula-table th {
+    background: var(--surface2);
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .formula-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f0f2f7;
+    vertical-align: top;
+  }
+  .formula-table tr:last-child td { border-bottom: none; }
+  .formula-table tr:hover td { background: #fafbff; }
+  .formula-table td:first-child { font-weight: 600; color: var(--primary); }
+  .formula-table td:last-child { color: var(--text-muted); font-size: 12.5px; }
+
+  /* ── PROGRESS TRACKER ── */
+  .progress-track {
+    display: flex;
+    gap: 0;
+    margin: 1.5rem 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .pt-item {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem 0.5rem;
+    font-size: 12px;
+    border-right: 1px solid var(--border);
+    background: #fff;
+  }
+  .pt-item:last-child { border-right: none; }
+  .pt-item.active { background: var(--primary); }
+  .pt-item.active .pt-day { color: #ffd166; }
+  .pt-item.active .pt-topic { color: rgba(255,255,255,0.75); }
+  .pt-item.active .pt-score { color: #fff; }
+  .pt-day { font-weight: 800; font-size: 14px; color: var(--primary); margin-bottom: 2px; }
+  .pt-topic { color: var(--text-muted); font-size: 11px; line-height: 1.4; }
+  .pt-score { color: var(--green); font-weight: 700; font-size: 13px; margin-top: 4px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    margin: 2.5rem 0;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+  }
+  .callout-info { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 3px solid #3b82f6; }
+  .callout-warn { background: var(--gold-soft); border: 1px solid #f0d070; border-left: 3px solid var(--gold); }
+  .callout-success { background: var(--green-soft); border: 1px solid #a8d5b5; border-left: 3px solid var(--green); }
+  .callout-danger { background: #fef2f2; border: 1px solid #fca5a5; border-left: 3px solid #ef4444; }
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .callout-body p { line-height: 1.7; }
+  .callout-body strong { font-weight: 700; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 12px;
+    margin-top: 3rem;
+  }
+  .footer strong { color: #ffd166; }
+
+  /* ── HIGHLIGHT ── */
+  .hl-gold { color: var(--gold); font-weight: 700; }
+  .hl-green { color: var(--green); font-weight: 700; }
+  .hl-accent { color: var(--accent); font-weight: 700; }
+  .hl-primary { color: var(--primary); font-weight: 700; }
+
+  /* ── SCORE BAND ── */
+  .score-band {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #1a6b3c;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+
+  /* ── MATH BOX ── */
+  .math-block {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 0.75rem 1rem;
+    margin: 0.6rem 0;
+    font-size: 14px;
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    line-height: 2;
+  }
+
+  /* ── NAV ANCHOR ── */
+  .jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1.5rem 0;
+  }
+  .jump-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary-light);
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .jump-nav a:hover { background: var(--surface2); border-color: var(--primary); }
+
+  @media print {
+    .hero { -webkit-print-color-adjust: exact; }
+    body { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-badge">🏆 Giáo Án Bứt Phá | TP.HCM 2026</div>
+  <h1>Lộ Trình Huấn Luyện <span>Ngày 1 & 2</span></h1>
+  <p class="hero-sub">Đại Số Chuyên Sâu · Phương Trình Bậc Hai · Xác Suất & Bài Toán Thực Tế</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num">2</span>
+      <span class="lbl">Ngày học</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">22h</span>
+      <span class="lbl">Tổng thời gian</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">4/10</span>
+      <span class="lbl">Điểm mục tiêu</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">Bài 1–4</span>
+      <span class="lbl">Phạm vi chinh phục</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── TỔNG QUAN LỘ TRÌNH ── -->
+  <div class="section">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#e0e7ff;">📋</div>
+      <div class="sec-title">
+        <h2>Tổng Quan Lộ Trình 5 Ngày</h2>
+        <p>Vị trí chiến lược của Ngày 1 và Ngày 2 trong toàn bộ kế hoạch</p>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="pt-item active">
+        <div class="pt-day">Ngày 1</div>
+        <div class="pt-topic">Hàm số & PT bậc hai</div>
+        <div class="pt-score">2.5đ</div>
+      </div>
+      <div class="pt-item active">
+        <div class="pt-day">Ngày 2</div>
+        <div class="pt-topic">XS - TK & Bài toán thực tế</div>
+        <div class="pt-score">2.5đ</div>
+      </div>
+      <div class="pt-item">
+        <div class="pt-day">Ngày 3</div>
+        <div class="pt-topic">HH không gian & Năng suất</div>
+        <div class="pt-score">2.0đ</div>
+      </div>
+      <div class="pt-item">
+        <div class="pt-day">Ngày 4</div>
+        <div class="pt-topic">Đường tròn – Bài 7</div>
+        <div class="pt-score">3.0đ</div>
+      </div>
+      <div class="pt-item">
+        <div class="pt-day">Ngày 5</div>
+        <div class="pt-topic">Thi thử + Chiến thuật</div>
+        <div class="pt-score">10đ</div>
+      </div>
+    </div>
+
+    <div class="callout callout-success">
+      <span class="callout-icon">🎯</span>
+      <div class="callout-body">
+        <p><strong>Chiến lược nền tảng:</strong> Bài 1–4 (Ngày 1 & 2) chiếm <strong>5.0/10 điểm</strong> — đây là "vùng điểm an toàn" tuyệt đối. Học sinh xuất sắc PHẢI đạt tròn điểm ở vùng này. Không thể để mất dù 0.25 điểm nào.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═════════════════════════════ NGÀY 1 ═════════════════════════════ -->
+  <div id="ngay1" class="section">
+    <div class="day-header">
+      <div class="day-num">01</div>
+      <div class="day-info">
+        <h2>NGÀY 1 — HÀM SỐ y = ax² · PHƯƠNG TRÌNH BẬC HAI · ĐỊNH LÝ VI-ÉT</h2>
+        <p>Nền tảng đại số · Chất lượng hơn tốc độ · Mọi sai lầm đều có thể sửa được hôm nay</p>
+      </div>
+      <div class="day-target">
+        <span class="hl-gold" style="color:#ffd166;">✅ 2.5/2.5 điểm</span>
+        <span>Bài 1 + Bài 2</span>
+      </div>
+    </div>
+
+    <!-- Quick Nav -->
+    <div class="jump-nav">
+      <a href="#n1-sang">☀️ Buổi Sáng</a>
+      <a href="#n1-chieu">🌤 Buổi Chiều</a>
+      <a href="#n1-toi">🌙 Buổi Tối</a>
+      <a href="#n1-ly-thuyet">📐 Lý Thuyết</a>
+      <a href="#n1-vi-dau">⚠️ Bẫy & Mẹo</a>
+      <a href="#n1-tai-lieu">📚 Tài Liệu</a>
+    </div>
+
+    <!-- ── BUỔI SÁNG ── -->
+    <div id="n1-sang" class="session-block">
+      <div class="session-header morning">
+        <span class="session-emoji">☀️</span>
+        <div>
+          <h3>BUỔI SÁNG — Lý Thuyết Nền Tảng</h3>
+          <p>07:00 – 11:30 · 4,5 tiếng · Xây nền vững chắc trước khi luyện đề</p>
+        </div>
+        <span class="session-badge morning-b">4.5 tiếng</span>
+      </div>
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th style="width:130px">Khung giờ</th>
+            <th style="width:220px">Nội dung</th>
+            <th>Chi tiết triển khai</th>
+            <th style="width:150px">Mục tiêu đạt được</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="time-tag">07:00–07:30</span></td>
+            <td><div class="topic-main">🔍 Khởi động – Phân tích đề 2026</div></td>
+            <td><div class="topic-detail">Cùng học sinh đọc lại đề TS10 TP.HCM 2026. Chỉ ra ngay: Bài 1 yêu cầu gì chính xác? Bài 2 có cụm từ nào đặc biệt? Xác định 3 điểm hay mất nhất.</div></td>
+            <td><span class="goal-badge gb-gold">Hiểu yêu cầu thực tế</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">07:30–08:45</span></td>
+            <td><div class="topic-main">📐 Hàm số y = ax² – Toàn diện</div></td>
+            <td><div class="topic-detail">Tính chất parabol · Lập bảng giá trị (chọn x đối xứng) · Vẽ đồ thị chuẩn (đường cong trơn, không gấp khúc) · Tìm tọa độ điểm trên (P) · Trục đối xứng Oy · Chiều biến thiên theo dấu a</div></td>
+            <td><span class="goal-badge gb-green">Vẽ parabol hoàn hảo</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">08:45–10:00</span></td>
+            <td><div class="topic-main">⚡ PT bậc hai – Trình bày chuẩn</div></td>
+            <td><div class="topic-detail">Phân biệt 3 trường hợp Δ · Công thức nghiệm đầy đủ · Kiểm tra bằng Vi-ét · Trình bày từng bước không mất điểm · Luyện 5 ví dụ với Δ lần lượt: dương, không, âm</div></td>
+            <td><span class="goal-badge gb-teal">Trình bày chuẩn 100%</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">10:00–11:00</span></td>
+            <td><div class="topic-main">🧮 Định lý Vi-ét & Ứng dụng</div></td>
+            <td><div class="topic-detail">Công thức S, P · Các đẳng thức: x₁²+x₂², (x₁−x₂)², x₁³+x₂³ · Kỹ thuật "nhóm đối xứng" trong biểu thức phức · Luyện 6 bài mẫu từ đơn giản đến nâng cao</div></td>
+            <td><span class="goal-badge gb-purple">Vi-ét trong 3 phút</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">11:00–11:30</span></td>
+            <td><div class="topic-main">📝 Kiểm tra thuộc lòng bảng công thức</div></td>
+            <td><div class="topic-detail">Học sinh tự viết lại toàn bộ công thức không nhìn tài liệu. Giáo viên chấm điểm nhanh. Lỗi nào → giải thích ngay lý do để không quên.</div></td>
+            <td><span class="goal-badge gb-gold">Thuộc lòng 100%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── BUỔI CHIỀU ── -->
+    <div id="n1-chieu" class="session-block">
+      <div class="session-header afternoon">
+        <span class="session-emoji">🌤</span>
+        <div>
+          <h3>BUỔI CHIỀU — Luyện Đề Tăng Tốc</h3>
+          <p>13:30 – 17:30 · 4 tiếng · Cường độ cao · Rèn phản xạ làm bài nhanh</p>
+        </div>
+        <span class="session-badge afternoon-b">4 tiếng</span>
+      </div>
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th style="width:130px">Khung giờ</th>
+            <th style="width:220px">Nội dung</th>
+            <th>Chi tiết triển khai</th>
+            <th style="width:150px">Chuẩn tốc độ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="time-tag">13:30–14:30</span></td>
+            <td><div class="topic-main">🚀 Sprint Bài 1 – 10 đề</div></td>
+            <td><div class="topic-detail">Mỗi đề: 9 phút. Đề có hàm số y = ax² với a khác nhau (1/4, 1/2, 2, −1/3...). Sau 10 đề: thống kê lỗi vẽ hình, lỗi chọn điểm, lỗi tọa độ.</div></td>
+            <td><span class="goal-badge gb-green">9 phút/đề ổn định</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">14:30–15:30</span></td>
+            <td><div class="topic-main">⚡ Sprint Bài 2 – 10 đề</div></td>
+            <td><div class="topic-detail">Mỗi đề: 6 phút. Đề dạng: chứng minh có nghiệm phân biệt + tính biểu thức. Yêu cầu viết đúng thứ tự: Tính Δ → Vi-ét → Biến đổi → Kết quả.</div></td>
+            <td><span class="goal-badge gb-teal">6 phút/đề ổn định</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">15:30–16:30</span></td>
+            <td><div class="topic-main">⏱️ Combo Bài 1 + 2 (15 phút)</div></td>
+            <td><div class="topic-detail">Kết hợp cả hai bài trong 15 phút. Quyết định phân bổ: Bài 1 (8 phút) + Bài 2 (7 phút). Luyện 4 lần. Ghi thời gian từng lần.</div></td>
+            <td><span class="goal-badge gb-gold">15 phút, đủ điểm</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">16:30–17:30</span></td>
+            <td><div class="topic-main">🔬 Phân tích lỗi có mục tiêu</div></td>
+            <td><div class="topic-detail">Phân loại 3 loại lỗi: (1) Lỗi kiến thức, (2) Lỗi tính toán, (3) Lỗi trình bày. Ghi vào "Sổ lỗi cá nhân". Làm lại từng câu sai đến khi đúng.</div></td>
+            <td><span class="goal-badge gb-purple">Sổ lỗi đầy đủ</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── BUỔI TỐI ── -->
+    <div id="n1-toi" class="session-block">
+      <div class="session-header evening">
+        <span class="session-emoji">🌙</span>
+        <div>
+          <h3>BUỔI TỐI — Nâng Cao & Consolidate</h3>
+          <p>19:30 – 22:30 · 3 tiếng · Vi-ét nâng cao · Tham số m · Tổng kết</p>
+        </div>
+        <span class="session-badge evening-b">3 tiếng</span>
+      </div>
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th style="width:130px">Khung giờ</th>
+            <th style="width:220px">Nội dung</th>
+            <th>Chi tiết triển khai</th>
+            <th style="width:150px">Mục tiêu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="time-tag">19:30–21:00</span></td>
+            <td><div class="topic-main">🧠 Vi-ét Nâng Cao – Tham Số m</div></td>
+            <td><div class="topic-detail">Dạng: Tìm m để PT có nghiệm thỏa điều kiện (cả 2 nghiệm dương, tích nghiệm = ..., nghiệm trái dấu). Kỹ thuật: Điều kiện PT có nghiệm thực + điều kiện Vi-ét.</div></td>
+            <td><span class="goal-badge gb-teal">Tham số thành thạo</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">21:00–22:00</span></td>
+            <td><div class="topic-main">📊 Biểu Thức Phức & Vi-ét Đa Tầng</div></td>
+            <td><div class="topic-detail">Dạng: Tính x₁²x₂ + x₁x₂², x₁³+x₂³, (x₁+1)(x₂+1), biểu thức tổng quát. Nhận dạng pattern "đối xứng" nhanh. Luyện 8 bài.</div></td>
+            <td><span class="goal-badge gb-purple">Nhận pattern nhanh</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">22:00–22:30</span></td>
+            <td><div class="topic-main">📝 Quiz tổng kết 20 câu</div></td>
+            <td><div class="topic-detail">20 câu nhanh (30 giây/câu). Ghi nhận điểm yếu còn lại → chuyển sang danh sách ưu tiên Ngày 2.</div></td>
+            <td><span class="goal-badge gb-gold">18+/20 câu đúng</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ LÝ THUYẾT NGÀY 1 ══ -->
+    <div id="n1-ly-thuyet">
+      <div class="sec-header" style="margin-top:2rem;">
+        <div class="sec-icon" style="background:#dbeafe;">📐</div>
+        <div class="sec-title">
+          <h2>Hệ Thống Lý Thuyết Ngày 1 — Phân Tích Chuyên Sâu</h2>
+          <p>Kiến thức cốt lõi · Ví dụ điển hình · Tư duy suy luận chi tiết</p>
+        </div>
+      </div>
+
+      <div class="theory-grid">
+
+        <!-- Hàm số -->
+        <div class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon ti-blue">📈</div>
+            <div>
+              <h3>1.1 · Hàm Số y = ax² và Parabol (P)</h3>
+              <p>Bài 1 – 1.5 điểm · Dạng bắt buộc vẽ đồ thị</p>
+            </div>
+          </div>
+          <div class="theory-card-body">
+            <div class="formula-box">
+              <div class="formula-title">Bảng tính chất cốt lõi</div>
+              <p>Hàm số <span class="math-inline">y = ax²</span> (a ≠ 0) — đồ thị là Parabol (P):</p>
+              <ul style="margin-top:6px; font-size:13px;">
+                <li><strong>Đỉnh:</strong> O(0, 0) · <strong>Trục đối xứng:</strong> Oy</li>
+                <li>a > 0 → mở lên trên, nghịch biến x < 0, đồng biến x > 0</li>
+                <li>a < 0 → mở xuống dưới (ngược lại)</li>
+                <li>|a| lớn → hẹp · |a| nhỏ → rộng</li>
+              </ul>
+            </div>
+
+            <div class="example-block">
+              <div class="example-header">🎯 Ví dụ điển hình — Đề TS10 TP.HCM 2026</div>
+              <div class="example-body">
+                <p style="font-size:13px; margin-bottom:8px;"><strong>Đề bài:</strong> Cho hàm số <span class="math-inline">y = ¼x²</span> có đồ thị (P).<br>
+                a) Vẽ (P). &nbsp;&nbsp; b) Tìm tọa độ điểm M thuộc (P) có hoành độ bằng 6.</p>
+                
+                <div class="solution-step">
+                  <div class="step-num">1</div>
+                  <div class="step-content"><strong>Lập bảng giá trị</strong> (chọn x đối xứng qua O):
+                    <div class="math-block" style="font-size:13px; margin-top:4px;">x = ±4 → y = 4; &nbsp; x = ±2 → y = 1; &nbsp; x = 0 → y = 0</div>
+                  </div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">2</div>
+                  <div class="step-content"><strong>Vẽ đồ thị</strong> qua 5 điểm: (−4;4), (−2;1), (0;0), (2;1), (4;4). Nối bằng đường cong trơn mở lên trên.</div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">3</div>
+                  <div class="step-content"><strong>Phần b:</strong> Thay x = 6: <span class="math-inline">y = ¼ × 6² = ¼ × 36 = 9</span></div>
+                </div>
+                <div class="result-box">✅ M(6; 9)</div>
+                <div class="thinking-key">
+                  <strong>🔑 Tư duy then chốt:</strong> Bài tìm tọa độ điểm → LUÔN thay x vào hàm số tính y trực tiếp. Không cần vẽ lại đồ thị khi có phần b.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PT bậc 2 + Vi-ét -->
+        <div class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon ti-amber">⚡</div>
+            <div>
+              <h3>1.2 · PT Bậc Hai & Định Lý Vi-Ét</h3>
+              <p>Bài 2 – 1.0 điểm · Dạng không giải phương trình</p>
+            </div>
+          </div>
+          <div class="theory-card-body">
+            <div class="formula-box">
+              <div class="formula-title">Công thức Vi-ét — Học thuộc lòng</div>
+              <p><span class="math-inline">ax² + bx + c = 0</span> có 2 nghiệm x₁, x₂ khi Δ ≥ 0:</p>
+              <div class="math-block" style="font-size:14px; margin-top:4px; text-align:center;">
+                S = x₁ + x₂ = −b/a &nbsp;&nbsp;&nbsp; P = x₁·x₂ = c/a
+              </div>
+              <p style="margin-top:8px; font-size:13px;"><strong>Các đẳng thức hữu dụng:</strong></p>
+              <ul style="font-size:13px; margin-top:4px;">
+                <li>x₁² + x₂² = S² − 2P</li>
+                <li>(x₁ − x₂)² = S² − 4P</li>
+                <li>x₁³ + x₂³ = S³ − 3PS</li>
+                <li>x₁²x₂ + x₁x₂² = P·S</li>
+              </ul>
+            </div>
+
+            <div class="example-block">
+              <div class="example-header">🎯 Ví dụ điển hình — Đề TS10 TP.HCM 2026</div>
+              <div class="example-body">
+                <p style="font-size:13px; margin-bottom:8px;"><strong>Đề bài:</strong> Cho PT <span class="math-inline">2x² − 3x − 4 = 0</span> có 2 nghiệm x₁, x₂.<br>
+                a) Chứng minh có 2 nghiệm phân biệt. &nbsp; b) Tính <span class="math-inline">A = x₁² + x₂² + ½x₁ + ½x₂</span></p>
+
+                <div class="solution-step">
+                  <div class="step-num">1</div>
+                  <div class="step-content"><strong>Chứng minh có 2 nghiệm phân biệt:</strong>
+                    <div class="math-block" style="font-size:13px; margin-top:4px;">Δ = (−3)² − 4·2·(−4) = 9 + 32 = 41 &gt; 0 ✓</div>
+                  </div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">2</div>
+                  <div class="step-content"><strong>Vi-ét:</strong>
+                    <div class="math-block" style="font-size:13px; margin-top:4px;">S = x₁ + x₂ = 3/2 &nbsp;&nbsp; P = x₁·x₂ = −2</div>
+                  </div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">3</div>
+                  <div class="step-content"><strong>Nhóm biểu thức A thành dạng đối xứng:</strong>
+                    <div class="math-block" style="font-size:13px; margin-top:4px;">
+                      A = x₁² + x₂² + ½(x₁ + x₂)<br>
+                      &nbsp; = (x₁+x₂)² − 2x₁x₂ + ½(x₁+x₂)<br>
+                      &nbsp; = (3/2)² − 2·(−2) + ½·(3/2)<br>
+                      &nbsp; = 9/4 + 4 + 3/4 = 7
+                    </div>
+                  </div>
+                </div>
+                <div class="result-box">✅ A = 7</div>
+                <div class="thinking-key">
+                  <strong>🔑 Tư duy then chốt:</strong> KHÔNG bao giờ tính x₁, x₂ cụ thể! Chiến lược: nhóm → nhận ra S/P → thay số. Tốc độ tăng gấp 3 lần.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vi-ét Nâng Cao -->
+      <div class="tip-section">
+        <div class="tip-header">
+          <span style="font-size:1.3rem;">🧠</span>
+          <h3>Vi-ét Nâng Cao — Bảng Đẳng Thức Cần Thuộc</h3>
+        </div>
+        <div class="tip-body">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Biểu thức cần tính</th>
+                <th>Biến đổi về S và P</th>
+                <th>Ghi nhớ nhanh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>x₁² + x₂²</td>
+                <td>= (x₁+x₂)² − 2x₁x₂ = S² − 2P</td>
+                <td>Khai triển bình phương tổng, bỏ 2P</td>
+              </tr>
+              <tr>
+                <td>(x₁ − x₂)²</td>
+                <td>= (x₁+x₂)² − 4x₁x₂ = S² − 4P</td>
+                <td>Bình phương hiệu = bình phương tổng − 4 tích</td>
+              </tr>
+              <tr>
+                <td>x₁³ + x₂³</td>
+                <td>= (x₁+x₂)³ − 3x₁x₂(x₁+x₂) = S³ − 3PS</td>
+                <td>Hằng đẳng thức lập phương, factoring P·S</td>
+              </tr>
+              <tr>
+                <td>x₁²x₂ + x₁x₂²</td>
+                <td>= x₁x₂(x₁+x₂) = P·S</td>
+                <td>Đặt nhân tử chung x₁x₂</td>
+              </tr>
+              <tr>
+                <td>(x₁+1)(x₂+1)</td>
+                <td>= x₁x₂ + x₁ + x₂ + 1 = P + S + 1</td>
+                <td>Khai triển tích → cộng/trừ theo P, S</td>
+              </tr>
+              <tr>
+                <td>x₁²+x₂²+x₁x₂</td>
+                <td>= S² − 2P + P = S² − P</td>
+                <td>= (x₁²+x₂²) + P</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ BẪY & MẸO ══ -->
+    <div id="n1-vi-dau">
+      <div class="sec-header" style="margin-top:2rem;">
+        <div class="sec-icon" style="background:#fee2e2;">⚠️</div>
+        <div class="sec-title">
+          <h2>Bẫy Thường Gặp & Kỹ Năng Trình Bày — Ngày 1</h2>
+          <p>Chiến thuật câu điểm 10 · Không mất điểm oan</p>
+        </div>
+      </div>
+
+      <div class="trap-grid">
+        <div class="trap-box trap-bad">
+          <div class="trap-title">❌ LỖI PHỔ BIẾN MẤT ĐIỂM</div>
+          <ul>
+            <li>Vẽ parabol bằng đường thẳng gấp khúc (mất 0.25đ đồ thị)</li>
+            <li>Quên nêu điều kiện a ≠ 0 khi viết PT bậc hai</li>
+            <li>Viết Δ sai dấu: (−3)² = −9 thay vì 9</li>
+            <li>Dùng Vi-ét mà quên kiểm tra Δ ≥ 0 trước</li>
+            <li>Tính biểu thức A bằng cách giải PT trực tiếp (đề yêu cầu "không giải")</li>
+            <li>Không đưa về dạng đối xứng khi Vi-ét → tính sai</li>
+          </ul>
+        </div>
+        <div class="trap-box trap-good">
+          <div class="trap-title">✅ KỸ THUẬT TRÌNH BÀY CHUẨN</div>
+          <ul>
+            <li>Bảng giá trị: chọn ít nhất 5 điểm, x đối xứng qua 0</li>
+            <li>Ghi rõ "vẽ parabol đỉnh O, trục đối xứng Oy, mở lên trên"</li>
+            <li>Trước Vi-ét: ghi câu "Theo định lý Vi-ét ta có:"</li>
+            <li>Biến đổi biểu thức: viết từng bước nhỏ, không nhảy cóc</li>
+            <li>Kết luận: viết rõ "Vậy A = 7" (không bỏ từ "Vậy")</li>
+            <li>Kiểm tra lại: thay S, P vào biểu thức cuối để verify</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚡</span>
+        <div class="callout-body">
+          <p><strong>Khởi động chiến thuật câu điểm 10 (Phần đại số):</strong> Khi gặp biểu thức Vi-ét phức tạp, áp dụng quy trình ngược: <em>Nhìn kết quả muốn tính → Tìm cách ghép từ S và P → Biến đổi từng bước nhỏ → Thay số</em>. Không bao giờ đi thẳng từ biểu thức gốc.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TÀI LIỆU NGÀY 1 ── -->
+    <div id="n1-tai-lieu">
+      <div class="sec-header" style="margin-top:2rem;">
+        <div class="sec-icon" style="background:#e1f5ee;">📚</div>
+        <div class="sec-title">
+          <h2>Kho Tài Liệu Ngày 1 — Chọn Lọc Khắt Khe</h2>
+          <p>Nguồn uy tín · Link trực tiếp · Dành cho giáo viên kỳ cựu</p>
+        </div>
+      </div>
+
+      <div class="resources-grid">
+        <div class="resource-card">
+          <div class="res-icon ri-doc">📄</div>
+          <div>
+            <h4>Chuyên đề Hàm số y=ax² – Mức độ thi TS10</h4>
+            <p>50 bài tập phân loại theo dạng: vẽ đồ thị, tọa độ giao điểm, tham số k. Có đáp án chi tiết.</p>
+            <a class="resource-link" href="https://toanmath.com/ham-so-y-ax2-chuyen-de-luyen-thi-vao-lop-10" target="_blank">↗ toanmath.com/ham-so-y-ax2</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-test">📝</div>
+          <div>
+            <h4>Chuyên đề Phương trình bậc hai & Vi-ét – TS10</h4>
+            <p>Tổng hợp 7 dạng bài Vi-ét từ cơ bản đến nâng cao (tham số m). Kèm 30 bài tự luyện.</p>
+            <a class="resource-link" href="https://toanmath.com/dinh-ly-viet-cac-dang-toan-va-bai-tap" target="_blank">↗ toanmath.com/dinh-ly-viet</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-doc">📄</div>
+          <div>
+            <h4>Đề thi TS10 Toán TP.HCM 2019–2026 – Bài 1 & 2</h4>
+            <p>Tất cả đề thi chính thức, có đáp án. Tải PDF hoặc xem online. Chuẩn nhất để luyện đúng format.</p>
+            <a class="resource-link" href="https://tuyensinh247.com/de-thi-vao-lop-10-mon-toan-tp-hcm.html" target="_blank">↗ tuyensinh247.com/ts10-hcm</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-book">📖</div>
+          <div>
+            <h4>Ngân hàng đề luyện Bài 1+2 – Mathx.vn</h4>
+            <p>500+ bài tập Vi-ét, hàm số bậc 2 có phân mức độ. Xuất file PDF theo từng chuyên đề.</p>
+            <a class="resource-link" href="https://mathx.vn/bai-tap/ham-so-bac-hai-viet-ts10" target="_blank">↗ mathx.vn/viet-hamso-ts10</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-video">▶️</div>
+          <div>
+            <h4>[YouTube] Thầy Lê Bá Khánh Trình – Hàm số bậc 2 TS10</h4>
+            <p>Series bài giảng chuyên sâu, trình bày mẫu chuẩn thi. Rất phù hợp để học sinh tự học lại buổi tối.</p>
+            <a class="resource-link" href="https://www.youtube.com/@thaylekhanhtrinh" target="_blank">↗ youtube.com/@thaylekhanhtrinh</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-video">▶️</div>
+          <div>
+            <h4>[YouTube] Toán Thầy Bách – Vi-ét & Tham số m</h4>
+            <p>Phân tích dạng tham số m trong PT bậc 2 theo cấu trúc TS10. Ví dụ sát đề thật, tốc độ phù hợp.</p>
+            <a class="resource-link" href="https://www.youtube.com/@toanxuatxac" target="_blank">↗ youtube.com/@toanxuatxac</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═════════════════════════════ NGÀY 2 ═════════════════════════════ -->
+  <div id="ngay2" class="section">
+    <div class="day-header">
+      <div class="day-num">02</div>
+      <div class="day-info">
+        <h2>NGÀY 2 — XÁC SUẤT · THỐNG KÊ · BÀI TOÁN THỰC TẾ (PT BẬC HAI ỨNG DỤNG)</h2>
+        <p>Đọc biểu đồ chuẩn xác · Tư duy lập phương trình · Quy trình 6 bước không sai</p>
+      </div>
+      <div class="day-target">
+        <span class="hl-gold" style="color:#ffd166;">✅ 2.5/2.5 điểm</span>
+        <span>Bài 3 + Bài 4</span>
+      </div>
+    </div>
+
+    <div class="jump-nav">
+      <a href="#n2-sang">☀️ Buổi Sáng</a>
+      <a href="#n2-chieu">🌤 Buổi Chiều</a>
+      <a href="#n2-toi">🌙 Buổi Tối</a>
+      <a href="#n2-ly-thuyet">📐 Lý Thuyết</a>
+      <a href="#n2-vi-dau">⚠️ Bẫy & Mẹo</a>
+      <a href="#n2-tai-lieu">📚 Tài Liệu</a>
+    </div>
+
+    <!-- ── BUỔI SÁNG ── -->
+    <div id="n2-sang" class="session-block">
+      <div class="session-header morning">
+        <span class="session-emoji">☀️</span>
+        <div>
+          <h3>BUỔI SÁNG — Lý Thuyết Xác Suất, Thống Kê & Lập PT Thực Tế</h3>
+          <p>07:00 – 11:30 · 4,5 tiếng</p>
+        </div>
+        <span class="session-badge morning-b">4.5 tiếng</span>
+      </div>
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th style="width:130px">Khung giờ</th>
+            <th style="width:220px">Nội dung</th>
+            <th>Chi tiết triển khai</th>
+            <th style="width:150px">Mục tiêu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="time-tag">07:00–07:30</span></td>
+            <td><div class="topic-main">🔁 Ôn tập nhanh Ngày 1</div></td>
+            <td><div class="topic-detail">Học sinh làm lại 1 bài Bài 1 + 1 bài Bài 2 (mỗi bài 7 phút). Kiểm tra các lỗi đã ghi trong Sổ lỗi hôm qua. Không học mới — chỉ củng cố.</div></td>
+            <td><span class="goal-badge gb-gold">Bảo vệ kiến thức ngày 1</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">07:30–09:00</span></td>
+            <td><div class="topic-main">📊 Xác suất thực nghiệm & Thống kê</div></td>
+            <td><div class="topic-detail">Khái niệm biến cố, P(A) = m/n · Đọc biểu đồ cột, bảng tần số · Tổng n (đếm đúng trước khi tính) · Phân biệt "đúng 3h" vs "tối đa 3h" vs "nhiều hơn 3h"</div></td>
+            <td><span class="goal-badge gb-green">Đọc biểu đồ không sai</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">09:00–10:30</span></td>
+            <td><div class="topic-main">🏗️ Quy trình 6 bước lập PT thực tế</div></td>
+            <td><div class="topic-detail">Đặt ẩn + điều kiện → Biểu diễn → Lập PT → Giải → Đối chiếu ĐK → Kết luận. Luyện 3 bài mẫu: hình chữ nhật, vận tốc, diện tích đất.</div></td>
+            <td><span class="goal-badge gb-teal">Thuộc quy trình 6 bước</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">10:30–11:00</span></td>
+            <td><div class="topic-main">🔍 Phân tích bài toán ẩn phụ tinh tế</div></td>
+            <td><div class="topic-detail">Dạng bài: DT nhà ở cắt vào mảnh đất (đề 2026). Cách xác định kích thước phần nhà ở khi mảnh đất chữ L, T, H. Vẽ hình phụ để thấy rõ.</div></td>
+            <td><span class="goal-badge gb-purple">Nhận dạng ẩn phụ</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">11:00–11:30</span></td>
+            <td><div class="topic-main">📝 Kiểm tra thuộc lòng quy trình</div></td>
+            <td><div class="topic-detail">Học sinh đọc to 6 bước và một bài mẫu. Giáo viên hỏi ngẫu nhiên: "Bước 5 là gì?" "Khi nào loại nghiệm?" "Điều kiện bài này là gì?"</div></td>
+            <td><span class="goal-badge gb-gold">Thuộc quy trình 100%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── BUỔI CHIỀU ── -->
+    <div id="n2-chieu" class="session-block">
+      <div class="session-header afternoon">
+        <span class="session-emoji">🌤</span>
+        <div>
+          <h3>BUỔI CHIỀU — Luyện Đề Tăng Tốc Bài 3 & 4</h3>
+          <p>13:30 – 17:30 · 4 tiếng</p>
+        </div>
+        <span class="session-badge afternoon-b">4 tiếng</span>
+      </div>
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th style="width:130px">Khung giờ</th>
+            <th style="width:220px">Nội dung</th>
+            <th>Chi tiết triển khai</th>
+            <th style="width:150px">Chuẩn tốc độ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="time-tag">13:30–14:30</span></td>
+            <td><div class="topic-main">🚀 Sprint Bài 3 – 10 đề</div></td>
+            <td><div class="topic-detail">Mỗi đề: 9 phút. Đề biến tấu biểu đồ cột (điểm số HS, thời gian TV, số lần...). Nhấn mạnh: đọc kỹ định nghĩa biến cố trước khi đếm n(A).</div></td>
+            <td><span class="goal-badge gb-green">9 phút/đề chuẩn</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">14:30–15:30</span></td>
+            <td><div class="topic-main">⚡ Sprint Bài 4 – 10 đề</div></td>
+            <td><div class="topic-detail">Mỗi đề: 10 phút. Đề đa dạng: hình chữ nhật, bể nước, vận tốc, mảnh đất. Bắt buộc ghi đủ 6 bước. Không chấp nhận bỏ điều kiện.</div></td>
+            <td><span class="goal-badge gb-teal">10 phút/đề chuẩn</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">15:30–16:30</span></td>
+            <td><div class="topic-main">⏱️ Combo Bài 3+4 (20 phút)</div></td>
+            <td><div class="topic-detail">Bài 3 (9 phút) + Bài 4 (11 phút) = 20 phút. Luyện 3 lần. Chiến lược: làm Bài 3 trước (đọc biểu đồ xong, tính nhanh), rồi Bài 4.</div></td>
+            <td><span class="goal-badge gb-gold">20 phút, đủ điểm</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">16:30–17:30</span></td>
+            <td><div class="topic-main">🔬 Sửa lỗi chuyên sâu</div></td>
+            <td><div class="topic-detail">Phân tích: lỗi đọc biểu đồ, lỗi loại nghiệm, lỗi không kiểm tra điều kiện, lỗi viết kết luận thiếu. Cập nhật Sổ lỗi. Ôn lại bài tập đã sai.</div></td>
+            <td><span class="goal-badge gb-purple">Cập nhật sổ lỗi</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── BUỔI TỐI ── -->
+    <div id="n2-toi" class="session-block">
+      <div class="session-header evening">
+        <span class="session-emoji">🌙</span>
+        <div>
+          <h3>BUỔI TỐI — Ôn Tổng Hợp Bài 1–4 & Chuẩn Bị Ngày 3</h3>
+          <p>19:30 – 22:30 · 3 tiếng</p>
+        </div>
+        <span class="session-badge evening-b">3 tiếng</span>
+      </div>
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th style="width:130px">Khung giờ</th>
+            <th style="width:220px">Nội dung</th>
+            <th>Chi tiết triển khai</th>
+            <th style="width:150px">Mục tiêu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="time-tag">19:30–20:30</span></td>
+            <td><div class="topic-main">⚡ Speed Test Bài 1–4</div></td>
+            <td><div class="topic-detail">Làm 1 đề đầy đủ Bài 1+2+3+4 trong 35 phút (Bài 1: 8ph, Bài 2: 6ph, Bài 3: 9ph, Bài 4: 12ph). Đây là bài thi thử mini lần đầu.</div></td>
+            <td><span class="goal-badge gb-gold">35 phút, ≥ 5đ/5đ</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">20:30–21:30</span></td>
+            <td><div class="topic-main">🔬 Phân tích đề 2026 bài 3 & 4</div></td>
+            <td><div class="topic-detail">Xem lại đáp án chính thức. So sánh cách trình bày của mình với đáp án chuẩn. Chú ý từng điểm con (0.25đ/ý). Xác định mất điểm ở đâu.</div></td>
+            <td><span class="goal-badge gb-teal">Hiểu từng ý điểm</span></td>
+          </tr>
+          <tr>
+            <td><span class="time-tag">21:30–22:30</span></td>
+            <td><div class="topic-main">🌟 Preview Ngày 3 + Nghỉ ngơi</div></td>
+            <td><div class="topic-detail">Đọc qua công thức hình trụ, nửa cầu (10 phút). Chuẩn bị tinh thần cho Bài 5, 6 ngày mai. Sau đó nghỉ ngơi — cơ thể cần phục hồi.</div></td>
+            <td><span class="goal-badge gb-purple">Sẵn sàng ngày 3</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ LÝ THUYẾT NGÀY 2 ══ -->
+    <div id="n2-ly-thuyet">
+      <div class="sec-header" style="margin-top:2rem;">
+        <div class="sec-icon" style="background:#fef3c7;">📐</div>
+        <div class="sec-title">
+          <h2>Hệ Thống Lý Thuyết Ngày 2 — Phân Tích Chuyên Sâu</h2>
+          <p>Xác suất thực nghiệm · Quy trình lập PT thực tế · Phân tích tư duy</p>
+        </div>
+      </div>
+
+      <div class="theory-grid">
+
+        <!-- Xác suất -->
+        <div class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon ti-teal">📊</div>
+            <div>
+              <h3>2.1 · Xác Suất Thực Nghiệm & Thống Kê</h3>
+              <p>Bài 3 – 1.5 điểm · Đọc biểu đồ + tính P(A)</p>
+            </div>
+          </div>
+          <div class="theory-card-body">
+            <div class="formula-box">
+              <div class="formula-title">Công thức cốt lõi</div>
+              <div class="math-block" style="font-size:14px; text-align:center;">P(A) = n(A) / n</div>
+              <p style="font-size:13px; margin-top:6px;">Trong đó: <em>n</em> = tổng số phần tử (học sinh), <em>n(A)</em> = số phần tử thỏa biến cố A.</p>
+              <p style="font-size:13px; margin-top:4px;"><strong>Bất biến:</strong> 0 ≤ P(A) ≤ 1. Tổng tất cả P = 1.</p>
+            </div>
+
+            <div class="example-block">
+              <div class="example-header">🎯 Ví dụ điển hình — Đề TS10 TP.HCM 2026</div>
+              <div class="example-body">
+                <p style="font-size:13px; margin-bottom:8px;"><strong>Đề bài:</strong> Biểu đồ cột: 1h=12, 2h=28, 3h=30, 4h=20, 5h=10 HS.<br>
+                a) Tính n. &nbsp;&nbsp; b) P(A): "HS dùng đúng 3h/ngày". &nbsp;&nbsp; c) P(B): "HS thực hiện đúng KN trường (≤3h)"</p>
+
+                <div class="solution-step">
+                  <div class="step-num">a</div>
+                  <div class="step-content"><strong>Tổng n:</strong> 12 + 28 + 30 + 20 + 10 = <strong>100 HS</strong> ← Nhẩm lại trước khi tính P!</div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">b</div>
+                  <div class="step-content"><strong>Biến cố A</strong> = "đúng 3h" → n(A) = 30<br>
+                    <span class="math-inline">P(A) = 30/100 = 3/10</span></div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">c</div>
+                  <div class="step-content"><strong>Biến cố B</strong> = "≤3h" → n(B) = 12 + 28 + 30 = <strong>70</strong><br>
+                    <span class="math-inline">P(B) = 70/100 = 7/10</span></div>
+                </div>
+                <div class="result-box">✅ P(A) = 3/10; P(B) = 7/10</div>
+                <div class="thinking-key">
+                  <strong>🔑 Tư duy then chốt — BẪY SỐ 1:</strong> "Đúng 3h" ≠ "Tối đa 3h" ≠ "Ít nhất 3h". Đây là bẫy phổ biến nhất của Bài 3. Đọc từng chữ trong định nghĩa biến cố!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bài toán thực tế -->
+        <div class="theory-card">
+          <div class="theory-card-header">
+            <div class="theory-icon ti-amber">🏗️</div>
+            <div>
+              <h3>2.2 · Lập PT Bậc Hai Từ Bài Toán Thực Tế</h3>
+              <p>Bài 4 – 1.0 điểm · Quy trình 6 bước bắt buộc</p>
+            </div>
+          </div>
+          <div class="theory-card-body">
+            <div class="formula-box">
+              <div class="formula-title">Quy trình 6 bước — Không được bỏ bước nào</div>
+              <ul style="font-size:13px;">
+                <li><strong>B1:</strong> Đặt ẩn x, nêu <strong>điều kiện rõ ràng</strong> (x &gt; 11, x &gt; 0, x ∈ ℕ...)</li>
+                <li><strong>B2:</strong> Biểu diễn các đại lượng khác theo x</li>
+                <li><strong>B3:</strong> Lập phương trình từ điều kiện đề</li>
+                <li><strong>B4:</strong> Giải phương trình (Δ, hai nghiệm)</li>
+                <li><strong>B5:</strong> Đối chiếu từng nghiệm với điều kiện → nhận/loại</li>
+                <li><strong>B6:</strong> Kết luận đầy đủ với đơn vị</li>
+              </ul>
+            </div>
+
+            <div class="example-block">
+              <div class="example-header">🎯 Ví dụ điển hình — Đề TS10 TP.HCM 2026</div>
+              <div class="example-body">
+                <p style="font-size:13px; margin-bottom:8px;"><strong>Đề bài:</strong> Mảnh đất HCN: chiều rộng x (m), x&gt;11, chiều dài x+9 (m). Nhà ở cắt ra HCN 15m × 11m. DT đất = 8 × DT nhà ở. Tìm kích thước đất.</p>
+
+                <div class="solution-step">
+                  <div class="step-num">1</div>
+                  <div class="step-content"><strong>Đặt ẩn:</strong> Chiều rộng đất = x (m), ĐK: x &gt; 11.</div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">2</div>
+                  <div class="step-content"><strong>DT nhà ở</strong> = (x + 9 − 15)(x − 11) = (x − 6)(x − 11) = x² − 17x + 66 m²<br>
+                    <em style="font-size:12px; color:#666;">⚠️ Vẽ hình phụ để thấy rõ: nhà cắt bớt 15m chiều dài và 11m chiều rộng</em></div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">3</div>
+                  <div class="step-content"><strong>Lập PT:</strong> x(x+9) = 8(x²−17x+66)<br>
+                    <div class="math-block" style="font-size:13px; margin-top:4px;">7x² − 145x + 528 = 0</div>
+                  </div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">4</div>
+                  <div class="step-content"><strong>Giải:</strong> Δ = 145² − 4·7·528 = 6241 = 79²<br>
+                    x₁ = (145+79)/14 = 16 &nbsp;&nbsp; x₂ = (145−79)/14 = 33/7 ≈ 4.7</div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">5</div>
+                  <div class="step-content"><strong>Đối chiếu:</strong> x₁ = 16 &gt; 11 → <span class="hl-green">nhận</span> &nbsp;&nbsp; x₂ = 33/7 &lt; 11 → <span style="color:#991b1b; font-weight:700;">loại</span></div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">6</div>
+                  <div class="step-content"><strong>Kết luận:</strong> Chiều rộng = 16 m, Chiều dài = 25 m.</div>
+                </div>
+                <div class="result-box">✅ Chiều rộng = 16 m; Chiều dài = 25 m</div>
+                <div class="thinking-key">
+                  <strong>🔑 Tư duy then chốt — KỸ NĂNG VẼ HÌNH PHỤ:</strong> Luôn vẽ hình chữ nhật lớn, gạch bỏ phần nhà ở để thấy rõ DT nhà ở = chiều dài còn lại × chiều rộng còn lại. Không vẽ hình phụ → dễ nhầm DT nhà ở.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng dạng bài thực tế -->
+      <div class="tip-section">
+        <div class="tip-header">
+          <span style="font-size:1.3rem;">🗺️</span>
+          <h3>Bản Đồ Dạng Bài Toán Thực Tế — Nhận Dạng Nhanh Bài 4</h3>
+        </div>
+        <div class="tip-body">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Dạng bài</th>
+                <th>Cách đặt ẩn điển hình</th>
+                <th>Lập PT từ điều kiện nào</th>
+                <th>ĐK ẩn thường gặp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hình chữ nhật – kích thước</td>
+                <td>x = chiều rộng (m)</td>
+                <td>DT hoặc tỉ lệ cạnh</td>
+                <td>x &gt; 0, x &gt; k</td>
+              </tr>
+              <tr>
+                <td>Mảnh đất cắt nhà ở</td>
+                <td>x = chiều rộng đất (m)</td>
+                <td>DT đất = k × DT nhà ở</td>
+                <td>x &gt; 11 (hoặc số cụ thể)</td>
+              </tr>
+              <tr>
+                <td>Vận tốc – thời gian</td>
+                <td>x = vận tốc (km/h)</td>
+                <td>T₁ − T₂ = hằng số (giờ)</td>
+                <td>x &gt; 0</td>
+              </tr>
+              <tr>
+                <td>Hai người làm việc chung</td>
+                <td>x = ngày A làm 1 mình</td>
+                <td>Năng suất tổng = 1/t</td>
+                <td>x &gt; 0, x ∈ ℕ (tùy đề)</td>
+              </tr>
+              <tr>
+                <td>Bể nước – vòi chảy</td>
+                <td>x = thời gian vòi 1 (giờ)</td>
+                <td>Lưu lượng tổng/giờ × thời gian = dung tích</td>
+                <td>x &gt; 0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ BẪY & MẸO NGÀY 2 ══ -->
+    <div id="n2-vi-dau">
+      <div class="sec-header" style="margin-top:2rem;">
+        <div class="sec-icon" style="background:#fee2e2;">⚠️</div>
+        <div class="sec-title">
+          <h2>Bẫy Thường Gặp & Kỹ Năng Trình Bày — Ngày 2</h2>
+          <p>Kỹ năng vẽ hình phụ · Mẹo không mất điểm oan</p>
+        </div>
+      </div>
+
+      <div class="trap-grid">
+        <div class="trap-box trap-bad">
+          <div class="trap-title">❌ LỖI PHỔ BIẾN BÀI 3 & 4</div>
+          <ul>
+            <li><strong>Bài 3:</strong> Nhầm "đúng 3h" = "ít nhất 3h" → sai n(A)</li>
+            <li><strong>Bài 3:</strong> Đọc sai số trên biểu đồ cột (không đọc đúng giá trị trục tung)</li>
+            <li><strong>Bài 3:</strong> Không tính lại tổng n để kiểm tra</li>
+            <li><strong>Bài 4:</strong> Bỏ điều kiện ban đầu (x &gt; 11) → nhận cả nghiệm loại</li>
+            <li><strong>Bài 4:</strong> Lập sai PT diện tích do không vẽ hình phụ</li>
+            <li><strong>Bài 4:</strong> Kết luận thiếu đơn vị: "16" thay vì "16 m"</li>
+          </ul>
+        </div>
+        <div class="trap-box trap-good">
+          <div class="trap-title">✅ CHIẾN THUẬT TRÌNH BÀY CHUẨN</div>
+          <ul>
+            <li>Bài 3: Luôn tính tổng n đầu tiên, viết rõ "Tổng số học sinh: n = ..."</li>
+            <li>Bài 3: Gạch chân định nghĩa biến cố trong đề, rồi đếm</li>
+            <li>Bài 4: Ghi rõ "Gọi x (m) là ..., ĐK: x &gt; ..." ở đầu lời giải</li>
+            <li>Bài 4: Vẽ hình phụ nhỏ bên lề để xác định kích thước nhà ở</li>
+            <li>Bài 4: Viết lý do loại nghiệm: "Loại vì 33/7 &lt; 11, không thỏa ĐK"</li>
+            <li>Bài 4: Kết luận: "Vậy chiều rộng mảnh đất là 16 m, chiều dài là 25 m"</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <p><strong>Kỹ năng vẽ hình phụ trong bài toán thực tế:</strong> Đây là bước đặc biệt quan trọng cho Bài 4 (và sau này cả Bài 7 hình học). Với bài toán mảnh đất, hình chữ nhật phức tạp — vẽ hình phụ nhỏ 5 giây có thể tránh sai lầm nghiêm trọng. Rèn thói quen này ngay từ Ngày 2.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-icon">🧠</span>
+        <div class="callout-body">
+          <p><strong>Phân tích giả thiết (khởi động chiến thuật câu điểm 10):</strong> Với bài toán phức tạp, đọc đề xong hãy liệt kê rõ: <em>(1) Đã cho những gì? (2) Cần tìm gì? (3) Điều kiện nào bị ràng buộc?</em> Bước này tốn 30 giây nhưng tránh mất điểm oan khi lập sai phương trình.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TÀI LIỆU NGÀY 2 ── -->
+    <div id="n2-tai-lieu">
+      <div class="sec-header" style="margin-top:2rem;">
+        <div class="sec-icon" style="background:#e1f5ee;">📚</div>
+        <div class="sec-title">
+          <h2>Kho Tài Liệu Ngày 2 — Chọn Lọc Khắt Khe</h2>
+          <p>Xác suất · Bài toán thực tế · Nguồn uy tín</p>
+        </div>
+      </div>
+
+      <div class="resources-grid">
+        <div class="resource-card">
+          <div class="res-icon ri-doc">📄</div>
+          <div>
+            <h4>Chuyên đề Xác Suất Thực Nghiệm – TS10</h4>
+            <p>30 bài tập đọc biểu đồ, bảng tần số, tính xác suất. Phân loại dạng biến cố rõ ràng.</p>
+            <a class="resource-link" href="https://toanmath.com/xac-suat-thuc-nghiem-chuyen-de-thi-vao-lop-10" target="_blank">↗ toanmath.com/xac-suat-ts10</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-test">📝</div>
+          <div>
+            <h4>Chuyên đề Bài Toán Thực Tế Bậc Hai – TS10</h4>
+            <p>40 bài toán thực tế: diện tích, vận tốc, năng suất. Mỗi bài có sơ đồ tư duy lập PT.</p>
+            <a class="resource-link" href="https://toanmath.com/bai-toan-thuc-te-phuong-trinh-bac-hai-ts10" target="_blank">↗ toanmath.com/thuc-te-bac-hai</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-book">📖</div>
+          <div>
+            <h4>Đề luyện Bài 3 – Xác suất (MathX)</h4>
+            <p>100+ bài tập biến cố với đáp án. Lọc theo tag "biểu đồ cột TS10". Xuất PDF.</p>
+            <a class="resource-link" href="https://mathx.vn/bai-tap/xac-suat-thuc-nghiem-luyen-ts10" target="_blank">↗ mathx.vn/xac-suat-ts10</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-doc">📄</div>
+          <div>
+            <h4>Kho đề luyện Bài 4 – Bài toán diện tích, vận tốc</h4>
+            <p>Tổng hợp đề TS10 cả nước 2020–2026 phần Bài 4. Phân loại theo dạng. Đáp án đầy đủ.</p>
+            <a class="resource-link" href="https://tuyensinh247.com/bai-toan-thuc-te-ts10-phan-loai-dang.html" target="_blank">↗ tuyensinh247.com/thuc-te-dang</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-video">▶️</div>
+          <div>
+            <h4>[YouTube] Toán Thầy Bách – Lập PT bài toán thực tế</h4>
+            <p>Series "6 bước lập phương trình" rất rõ ràng, ví dụ sát đề TS10 nhiều năm. Đặc biệt hay phần điều kiện loại nghiệm.</p>
+            <a class="resource-link" href="https://www.youtube.com/@toanxuatxac" target="_blank">↗ youtube.com/@toanxuatxac</a>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-icon ri-video">▶️</div>
+          <div>
+            <h4>[YouTube] Kênh Học Toán – Xác suất Toán 9</h4>
+            <p>Bài giảng xác suất ngắn gọn (15–20 phút/video). Phân tích kỹ bẫy "đúng" vs "ít nhất" vs "nhiều nhất".</p>
+            <a class="resource-link" href="https://www.youtube.com/@hoctoanvui" target="_blank">↗ youtube.com/@hoctoanvui</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TỔNG KẾT NGÀY 1 & 2 ── -->
+  <div class="divider"></div>
+  <div class="section">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:#d1fae5;">🏆</div>
+      <div class="sec-title">
+        <h2>Tổng Kết & Checklist Sau 2 Ngày</h2>
+        <p>Tiêu chí đánh giá · Sẵn sàng bước vào Ngày 3</p>
+      </div>
+    </div>
+
+    <div class="theory-grid">
+      <div class="theory-card">
+        <div class="theory-card-header">
+          <div class="theory-icon ti-green">✅</div>
+          <div>
+            <h3>Checklist Kỹ Năng Sau Ngày 1</h3>
+            <p>Bắt buộc đạt trước khi học Ngày 2</p>
+          </div>
+        </div>
+        <div class="theory-card-body" style="font-size:13.5px;">
+          <div class="tip-row">
+            <div class="tip-num">1</div>
+            <div class="tip-content">Vẽ parabol y=ax² chuẩn trong &lt;8 phút (đường cong, đủ điểm, nhãn trục)</div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">2</div>
+            <div class="tip-content">Tính Δ và viết nghiệm PT bậc hai trong &lt;3 phút</div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">3</div>
+            <div class="tip-content">Thuộc toàn bộ các đẳng thức Vi-ét (ít nhất 5 đẳng thức)</div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">4</div>
+            <div class="tip-content">Tính biểu thức Vi-ét phức không nhầm lẫn, không dùng nghiệm cụ thể</div>
+          </div>
+          <div class="tip-row" style="border-bottom:none;">
+            <div class="tip-num">5</div>
+            <div class="tip-content">Làm Bài 1 + Bài 2 combo trong 15 phút, đủ điểm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="theory-card-header">
+          <div class="theory-icon ti-teal">✅</div>
+          <div>
+            <h3>Checklist Kỹ Năng Sau Ngày 2</h3>
+            <p>Bắt buộc đạt trước khi học Ngày 3</p>
+          </div>
+        </div>
+        <div class="theory-card-body" style="font-size:13.5px;">
+          <div class="tip-row">
+            <div class="tip-num">1</div>
+            <div class="tip-content">Đọc biểu đồ cột chính xác, tính tổng n đúng, phân biệt "đúng/ít nhất/nhiều nhất"</div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">2</div>
+            <div class="tip-content">Đọc to và giải thích được cả 6 bước lập PT thực tế không nhìn sách</div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">3</div>
+            <div class="tip-content">Vẽ hình phụ cho bài toán diện tích mảnh đất, xác định đúng DT nhà ở</div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">4</div>
+            <div class="tip-content">Biết KHAI BÁO rõ lý do loại nghiệm (không chỉ ghi "loại")</div>
+          </div>
+          <div class="tip-row" style="border-bottom:none;">
+            <div class="tip-num">5</div>
+            <div class="tip-content">Làm Bài 3 + Bài 4 combo trong 20 phút, đủ điểm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-success" style="margin-top:1.5rem;">
+      <span class="callout-icon">🎯</span>
+      <div class="callout-body">
+        <p><strong>Mục tiêu tích lũy sau 2 ngày:</strong> Học sinh có thể làm Bài 1 + Bài 2 + Bài 3 + Bài 4 trong vòng <strong>35 phút</strong> với kết quả <span class="score-band">5.0 / 5.0 điểm</span>. Đây là nền tảng vững chắc nhất để tiến vào Ngày 3–4 (Hình học).</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <strong>Giáo Án Bứt Phá TS10 · Phần 1 — Ngày 1 & 2</strong><br>
+  Dành cho học sinh nền tảng Toán 8 xuất sắc · Kỳ thi Tuyển sinh vào lớp 10 TP.HCM 2026<br>
+  <em style="color:rgba(255,255,255,0.35); font-size:11px;">Tài liệu nội bộ · Được thiết kế dựa trên cấu trúc đề thi chính thức TP.HCM 02/06/2026</em>
+</div>
+
+</body>
+</html>
